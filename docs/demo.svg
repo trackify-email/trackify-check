@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1009" height="528" viewBox="0 0 1009 528" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13">
-<rect width="1009" height="528" rx="12" fill="#0b1020"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="891" height="486" viewBox="0 0 891 486" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13">
+<rect width="891" height="486" rx="12" fill="#0b1020"/>
 <circle cx="22" cy="20" r="6" fill="#ff5f57"/><circle cx="42" cy="20" r="6" fill="#febc2e"/><circle cx="62" cy="20" r="6" fill="#28c840"/>
-<text x="504.5" y="24" fill="#7c8597" text-anchor="middle" font-size="12">bash</text>
+<text x="445.5" y="24" fill="#7c8597" text-anchor="middle" font-size="12">bash</text>
 <text x="18" y="56" xml:space="preserve"><tspan fill="#ff7a18">$</tspan><tspan fill="#e5e7eb"> npx trackify-check trackify.email</tspan></text>
 <text x="18" y="98" xml:space="preserve"><tspan fill="#e5e7eb" font-weight="normal">  </tspan><tspan fill="#ff7a18" font-weight="bold">trackify-check</tspan><tspan fill="#e5e7eb" font-weight="normal">  </tspan><tspan fill="#e5e7eb" font-weight="bold">trackify.email</tspan></text>
 <text x="18" y="119" xml:space="preserve"></text>
@@ -9,18 +9,16 @@
 <text x="18" y="161" xml:space="preserve"><tspan fill="#7c8597" font-weight="normal">     v=spf1 include:_spf.mail.hostinger.com ~all</tspan></text>
 <text x="18" y="182" xml:space="preserve"><tspan fill="#e5e7eb" font-weight="normal">  </tspan><tspan fill="#4ade80" font-weight="normal">✔</tspan><tspan fill="#e5e7eb" font-weight="normal"> </tspan><tspan fill="#e5e7eb" font-weight="bold">DKIM      </tspan><tspan fill="#e5e7eb" font-weight="normal"> DKIM key found on 1 selector: hostingermail-a</tspan></text>
 <text x="18" y="203" xml:space="preserve"><tspan fill="#7c8597" font-weight="normal">     hostingermail-a._domainkey.trackify.email  v=DKIM1;k=rsa;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA…</tspan></text>
-<text x="18" y="224" xml:space="preserve"><tspan fill="#e5e7eb" font-weight="normal">  </tspan><tspan fill="#facc15" font-weight="normal">▲</tspan><tspan fill="#e5e7eb" font-weight="normal"> </tspan><tspan fill="#e5e7eb" font-weight="bold">DMARC     </tspan><tspan fill="#e5e7eb" font-weight="normal"> DMARC policy: none</tspan></text>
-<text x="18" y="245" xml:space="preserve"><tspan fill="#7c8597" font-weight="normal">     v=DMARC1; p=none</tspan></text>
-<text x="18" y="266" xml:space="preserve"><tspan fill="#e5e7eb" font-weight="normal">     </tspan><tspan fill="#facc15" font-weight="normal">•</tspan><tspan fill="#e5e7eb" font-weight="normal"> Policy is &quot;none&quot;: monitoring only. Move to quarantine or reject once all your senders pass.</tspan></text>
-<text x="18" y="287" xml:space="preserve"><tspan fill="#e5e7eb" font-weight="normal">     </tspan><tspan fill="#facc15" font-weight="normal">•</tspan><tspan fill="#e5e7eb" font-weight="normal"> No rua= address, so you get no aggregate reports. Free monitoring: https://trackify.email/tools/dmarc-report-analyzer</tspan></text>
-<text x="18" y="308" xml:space="preserve"><tspan fill="#e5e7eb" font-weight="normal">  </tspan><tspan fill="#4ade80" font-weight="normal">✔</tspan><tspan fill="#e5e7eb" font-weight="normal"> </tspan><tspan fill="#e5e7eb" font-weight="bold">MX        </tspan><tspan fill="#e5e7eb" font-weight="normal"> 2 mail servers</tspan></text>
-<text x="18" y="329" xml:space="preserve"><tspan fill="#7c8597" font-weight="normal">     5 mx1.hostinger.com</tspan></text>
-<text x="18" y="350" xml:space="preserve"><tspan fill="#7c8597" font-weight="normal">     10 mx2.hostinger.com</tspan></text>
-<text x="18" y="371" xml:space="preserve"><tspan fill="#e5e7eb" font-weight="normal">  </tspan><tspan fill="#4ade80" font-weight="normal">✔</tspan><tspan fill="#e5e7eb" font-weight="normal"> </tspan><tspan fill="#e5e7eb" font-weight="bold">Blocklists</tspan><tspan fill="#e5e7eb" font-weight="normal"> Not listed (18 checks on 2 IPs and the domain)</tspan></text>
-<text x="18" y="392" xml:space="preserve"><tspan fill="#e5e7eb" font-weight="normal">     </tspan><tspan fill="#facc15" font-weight="normal">•</tspan><tspan fill="#e5e7eb" font-weight="normal"> 3 lists refused or timed out from this network (common with public DNS and cloud runners).</tspan></text>
+<text x="18" y="224" xml:space="preserve"><tspan fill="#e5e7eb" font-weight="normal">  </tspan><tspan fill="#4ade80" font-weight="normal">✔</tspan><tspan fill="#e5e7eb" font-weight="normal"> </tspan><tspan fill="#e5e7eb" font-weight="bold">DMARC     </tspan><tspan fill="#e5e7eb" font-weight="normal"> DMARC policy: quarantine</tspan></text>
+<text x="18" y="245" xml:space="preserve"><tspan fill="#7c8597" font-weight="normal">     v=DMARC1; p=quarantine; rua=mailto:dmarc@trackify.email</tspan></text>
+<text x="18" y="266" xml:space="preserve"><tspan fill="#e5e7eb" font-weight="normal">  </tspan><tspan fill="#4ade80" font-weight="normal">✔</tspan><tspan fill="#e5e7eb" font-weight="normal"> </tspan><tspan fill="#e5e7eb" font-weight="bold">MX        </tspan><tspan fill="#e5e7eb" font-weight="normal"> 2 mail servers</tspan></text>
+<text x="18" y="287" xml:space="preserve"><tspan fill="#7c8597" font-weight="normal">     5 mx1.hostinger.com</tspan></text>
+<text x="18" y="308" xml:space="preserve"><tspan fill="#7c8597" font-weight="normal">     10 mx2.hostinger.com</tspan></text>
+<text x="18" y="329" xml:space="preserve"><tspan fill="#e5e7eb" font-weight="normal">  </tspan><tspan fill="#4ade80" font-weight="normal">✔</tspan><tspan fill="#e5e7eb" font-weight="normal"> </tspan><tspan fill="#e5e7eb" font-weight="bold">Blocklists</tspan><tspan fill="#e5e7eb" font-weight="normal"> Not listed (15 checks on 2 IPs and the domain)</tspan></text>
+<text x="18" y="350" xml:space="preserve"><tspan fill="#e5e7eb" font-weight="normal">     </tspan><tspan fill="#facc15" font-weight="normal">•</tspan><tspan fill="#e5e7eb" font-weight="normal"> 6 lists refused or timed out from this network (common with public DNS and cloud runners).</tspan></text>
+<text x="18" y="371" xml:space="preserve"></text>
+<text x="18" y="392" xml:space="preserve"><tspan fill="#e5e7eb" font-weight="normal">  Score  </tspan><tspan fill="#4ade80" font-weight="bold">100/100</tspan><tspan fill="#e5e7eb" font-weight="normal">  </tspan><tspan fill="#4ade80" font-weight="normal">██████████████████████████████</tspan><tspan fill="#e5e7eb" font-weight="normal">  </tspan><tspan fill="#7c8597" font-weight="normal">good</tspan></text>
 <text x="18" y="413" xml:space="preserve"></text>
-<text x="18" y="434" xml:space="preserve"><tspan fill="#e5e7eb" font-weight="normal">  Score  </tspan><tspan fill="#4ade80" font-weight="bold">87/100</tspan><tspan fill="#e5e7eb" font-weight="normal">  </tspan><tspan fill="#4ade80" font-weight="normal">██████████████████████████</tspan><tspan fill="#7c8597" font-weight="normal">░░░░</tspan><tspan fill="#e5e7eb" font-weight="normal">  </tspan><tspan fill="#7c8597" font-weight="normal">good</tspan></text>
-<text x="18" y="455" xml:space="preserve"></text>
-<text x="18" y="476" xml:space="preserve"><tspan fill="#7c8597" font-weight="normal">  DNS is half the story. Test a real email for spam, free:</tspan></text>
-<text x="18" y="497" xml:space="preserve"><tspan fill="#e5e7eb" font-weight="normal">  </tspan><tspan fill="#22d3ee" font-weight="normal">https://trackify.email/tools/email-deliverability-test</tspan></text>
+<text x="18" y="434" xml:space="preserve"><tspan fill="#7c8597" font-weight="normal">  DNS is half the story. Test a real email for spam, free:</tspan></text>
+<text x="18" y="455" xml:space="preserve"><tspan fill="#e5e7eb" font-weight="normal">  </tspan><tspan fill="#22d3ee" font-weight="normal">https://trackify.email/tools/email-deliverability-test</tspan></text>
 </svg>
