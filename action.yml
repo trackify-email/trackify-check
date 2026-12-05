@@ -1,0 +1,48 @@
+name: 'Email Deliverability Check (SPF, DKIM, DMARC, blocklists)'
+description: 'Check SPF, DKIM, DMARC, MX and DNS blocklists for your sending domain and fail the build when the score drops.'
+author: 'Trackify Email LTD'
+branding:
+  icon: 'mail'
+  color: 'orange'
+
+inputs:
+  domain:
+    description: 'Domain to check, e.g. yourcompany.com'
+    required: true
+  min-score:
+    description: 'Fail the step if the score (0–100) is below this number'
+    required: false
+    default: '0'
+  selector:
+    description: 'Extra DKIM selector to try (optional)'
+    required: false
+    default: ''
+  blacklists:
+    description: 'Check DNS blocklists (true/false). Some lists refuse queries from cloud runners and show as "not checked".'
+    required: false
+    default: 'true'
+
+outputs:
+  score:
+    description: 'Deliverability score from 0 to 100'
+    value: ${{ steps.check.outputs.score }}
+  grade:
+    description: 'good, needs work or poor'
+    value: ${{ steps.check.outputs.grade }}
+
+runs:
+  using: 'composite'
+  steps:
+    - id: check
+      shell: bash
+      env:
+        TC_DOMAIN: ${{ inputs.domain }}
+        TC_MIN: ${{ inputs.min-score }}
+        TC_SELECTOR: ${{ inputs.selector }}
+        TC_BLACKLISTS: ${{ inputs.blacklists }}
+        NO_COLOR: '1'
+      run: |
+        args=("$TC_DOMAIN" --github --min-score "$TC_MIN")
+        [ -n "$TC_SELECTOR" ] && args+=(--selector "$TC_SELECTOR")
+        [ "$TC_BLACKLISTS" = "false" ] && args+=(--no-blacklist)
+        node "$GITHUB_ACTION_PATH/bin/trackify-check.js" "${args[@]}"

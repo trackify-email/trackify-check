@@ -1,0 +1,1064 @@
+{
+  "source": "https://trackify.email/tools/smtp-error-codes",
+  "license": "MIT",
+  "types": {
+    "hard": {
+      "label": "Hard bounce",
+      "tone": "red",
+      "advice": "Permanent. Remove the address — retrying hurts your reputation."
+    },
+    "soft": {
+      "label": "Soft bounce",
+      "tone": "amber",
+      "advice": "Temporary. Your server will retry; act only if it keeps happening."
+    },
+    "auth": {
+      "label": "Sender setup problem",
+      "tone": "amber",
+      "advice": "Caused by your sending configuration or reputation — fix it on your side."
+    }
+  },
+  "errors": [
+    {
+      "slug": "550-5-7-26-gmail-unauthenticated-sender",
+      "code": "550",
+      "enhanced": "5.7.26",
+      "provider": "Gmail",
+      "type": "auth",
+      "title": "This mail has been blocked because the sender is unauthenticated",
+      "match": [
+        "5\\.7\\.26",
+        "sender is unauthenticated",
+        "requires all senders to authenticate"
+      ],
+      "meaning": "Gmail rejected the message because it failed DMARC: neither SPF nor DKIM passed with a domain aligned to the From address. Since 2024 Gmail rejects unauthenticated bulk mail outright.",
+      "causes": [
+        "No DKIM signature, or DKIM signs with the provider’s domain instead of yours",
+        "SPF does not include the server that sent the email",
+        "DMARC policy is quarantine/reject and the message isn’t aligned",
+        "Forwarding or a mailing list broke SPF/DKIM"
+      ],
+      "fixes": [
+        "Turn on DKIM in your email provider and publish the record it gives you",
+        "Add your sending service to your SPF record (one record, ≤10 lookups)",
+        "Publish a DMARC record (start with p=none) and check alignment",
+        "Run a free inbox test to see exactly which check fails"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/550-5-7-26-gmail-unauthenticated-sender"
+    },
+    {
+      "slug": "550-5-7-27-gmail-spf-fail",
+      "code": "550",
+      "enhanced": "5.7.27",
+      "provider": "Gmail",
+      "type": "auth",
+      "title": "The sender does not pass SPF / unauthenticated (SPF)",
+      "match": [
+        "5\\.7\\.27"
+      ],
+      "meaning": "Gmail rejected the email because the sending server is not authorised by the SPF record of the envelope (Return-Path) domain and the domain’s DMARC policy asks to reject such mail.",
+      "causes": [
+        "Sending through a new provider that isn’t in SPF",
+        "SPF record has a typo or exceeds 10 DNS lookups",
+        "Two SPF records on the same domain"
+      ],
+      "fixes": [
+        "Add include: for your sending service to SPF",
+        "Merge multiple v=spf1 records into one",
+        "Make sure DKIM also passes so one failure doesn’t sink delivery"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/550-5-7-27-gmail-spf-fail"
+    },
+    {
+      "slug": "550-5-7-1-gmail-unsolicited-mail",
+      "code": "550",
+      "enhanced": "5.7.1",
+      "provider": "Gmail",
+      "type": "hard",
+      "title": "Our system has detected that this message is likely unsolicited mail",
+      "match": [
+        "likely unsolicited mail",
+        "detected that this message is likely suspicious"
+      ],
+      "meaning": "Gmail’s spam filters classified the message (or your domain/IP reputation) as spam and refused it instead of delivering it to the spam folder.",
+      "causes": [
+        "Poor domain or IP reputation (complaints, spam traps, sudden volume)",
+        "Content that looks like spam or phishing",
+        "Missing authentication or one-click unsubscribe on bulk mail",
+        "URLs to domains with a bad reputation"
+      ],
+      "fixes": [
+        "Check Google Postmaster Tools for your spam rate (keep it under 0.1%)",
+        "Pause cold sending, clean your list, and warm up slowly",
+        "Remove link shorteners and spammy wording",
+        "Authenticate with SPF, DKIM and DMARC"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/550-5-7-1-gmail-unsolicited-mail"
+    },
+    {
+      "slug": "421-4-7-28-gmail-unusual-rate",
+      "code": "421",
+      "enhanced": "4.7.28",
+      "provider": "Gmail",
+      "type": "soft",
+      "title": "Unusual rate of unsolicited mail originating from your IP/domain",
+      "match": [
+        "4\\.7\\.28",
+        "unusual rate of unsolicited mail"
+      ],
+      "meaning": "Gmail is temporarily rate-limiting you because it sees a spike of mail it considers unwanted from your IP address or DKIM domain. Messages will be retried, but keep pushing and they’ll start bouncing.",
+      "causes": [
+        "Sending volume jumped suddenly",
+        "High spam complaint rate",
+        "New domain/IP without warm-up"
+      ],
+      "fixes": [
+        "Slow down: lower hourly sending and spread volume across the day",
+        "Warm up new domains gradually (start at 20–50/day)",
+        "Make unsubscribing easy and stop emailing unengaged contacts"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/421-4-7-28-gmail-unusual-rate"
+    },
+    {
+      "slug": "421-4-7-0-gmail-try-again-later",
+      "code": "421",
+      "enhanced": "4.7.0",
+      "provider": "Gmail",
+      "type": "soft",
+      "title": "Try again later, closing connection (TLS / rate / reputation)",
+      "match": [
+        "421[ -]4\\.7\\.0.*google",
+        "4\\.7\\.0.*try again later"
+      ],
+      "meaning": "A temporary refusal. Gmail asks your server to retry later — usually because of a TLS problem, a rate limit, or a reputation concern on the connecting IP.",
+      "causes": [
+        "Sending IP lacks valid reverse DNS (PTR)",
+        "TLS handshake problems",
+        "Temporary reputation throttling"
+      ],
+      "fixes": [
+        "Let your server retry automatically",
+        "Make sure the sending IP has a PTR record that resolves back (FCrDNS)",
+        "Send over TLS with a valid certificate"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/421-4-7-0-gmail-try-again-later"
+    },
+    {
+      "slug": "550-5-7-25-gmail-no-ptr-record",
+      "code": "550",
+      "enhanced": "5.7.25",
+      "provider": "Gmail",
+      "type": "auth",
+      "title": "The IP address sending this message does not have a PTR record setup",
+      "match": [
+        "5\\.7\\.25",
+        "does not have a PTR record"
+      ],
+      "meaning": "The server that sent the email has no reverse DNS (PTR) record, or it doesn’t match. Gmail requires every sending IP to have valid forward-confirmed reverse DNS.",
+      "causes": [
+        "Self-hosted mail server or VPS without a PTR record",
+        "PTR points to a hostname that doesn’t resolve back to the IP"
+      ],
+      "fixes": [
+        "Ask your hosting provider to set the PTR of the IP to your mail hostname (e.g. mail.yourdomain.com)",
+        "Create an A record for that hostname pointing to the same IP",
+        "Or send through a provider that manages this for you"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/550-5-7-25-gmail-no-ptr-record"
+    },
+    {
+      "slug": "550-5-1-1-gmail-account-does-not-exist",
+      "code": "550",
+      "enhanced": "5.1.1",
+      "provider": "Gmail",
+      "type": "hard",
+      "title": "The email account that you tried to reach does not exist",
+      "match": [
+        "account that you tried to reach does not exist"
+      ],
+      "meaning": "The Gmail address doesn’t exist (typo, deleted or never created). This is a hard bounce: the address will never work.",
+      "causes": [
+        "Typo in the address (e.g. gmial.com, missing letter)",
+        "The account was deleted",
+        "Old or purchased list"
+      ],
+      "fixes": [
+        "Remove the address from your list immediately",
+        "Verify addresses before sending to avoid repeat bounces",
+        "Use double opt-in on sign-up forms"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/550-5-1-1-gmail-account-does-not-exist"
+    },
+    {
+      "slug": "452-4-2-2-gmail-mailbox-over-quota",
+      "code": "452",
+      "enhanced": "4.2.2",
+      "provider": "Gmail",
+      "type": "soft",
+      "title": "The email account that you tried to reach is over quota",
+      "match": [
+        "4\\.2\\.2",
+        "over quota",
+        "out of storage"
+      ],
+      "meaning": "The recipient’s mailbox is full. Gmail may accept mail again once they free up space; it’s a temporary (soft) bounce.",
+      "causes": [
+        "Recipient ran out of Google storage",
+        "Abandoned account that keeps filling up"
+      ],
+      "fixes": [
+        "Retry later — most servers do this automatically",
+        "If it keeps bouncing for weeks, treat the address as inactive and suppress it"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/452-4-2-2-gmail-mailbox-over-quota"
+    },
+    {
+      "slug": "550-5-4-5-gmail-daily-sending-limit",
+      "code": "550",
+      "enhanced": "5.4.5",
+      "provider": "Gmail",
+      "type": "soft",
+      "title": "Daily user sending limit exceeded",
+      "match": [
+        "5\\.4\\.5",
+        "daily user sending (quota|limit)"
+      ],
+      "meaning": "Your own Gmail or Google Workspace account hit its daily sending limit (about 500/day for gmail.com, 2,000/day for Workspace, lower for new or trial accounts). You can’t send more until the 24-hour window resets.",
+      "causes": [
+        "Bulk sending from a personal Gmail account",
+        "Too many recipients per message",
+        "New Workspace trial accounts have lower limits"
+      ],
+      "fixes": [
+        "Wait up to 24 hours for the limit to reset",
+        "Spread sending across several mailboxes with rotation",
+        "Use a dedicated sending provider for newsletters"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/550-5-4-5-gmail-daily-sending-limit"
+    },
+    {
+      "slug": "552-5-7-0-gmail-blocked-security-issue",
+      "code": "552",
+      "enhanced": "5.7.0",
+      "provider": "Gmail",
+      "type": "hard",
+      "title": "This message was blocked because its content presents a potential security issue",
+      "match": [
+        "content presents a potential security issue",
+        "552[ -]5\\.7\\.0"
+      ],
+      "meaning": "Gmail blocked an attachment type it considers dangerous (executables, scripts, certain archives or macros).",
+      "causes": [
+        "Attachment is .exe, .js, .bat, .scr, .vbs or an Office file with macros",
+        "A zip containing such files or a password-protected archive"
+      ],
+      "fixes": [
+        "Share the file via a cloud link (Drive, Dropbox) instead",
+        "Remove macros or convert documents to PDF"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/552-5-7-0-gmail-blocked-security-issue"
+    },
+    {
+      "slug": "550-5-7-606-outlook-banned-sending-ip",
+      "code": "550",
+      "enhanced": "5.7.606",
+      "provider": "Outlook / Hotmail",
+      "type": "hard",
+      "title": "Access denied, banned sending IP",
+      "match": [
+        "5\\.7\\.6[0-4]\\d",
+        "banned sending ip"
+      ],
+      "meaning": "Outlook.com / Hotmail has blocked the IP address that sent your email because of its reputation. Errors 5.7.606 to 5.7.649 all mean the IP is on Microsoft’s internal block list.",
+      "causes": [
+        "Shared IP used by a spammer (common on cheap hosting)",
+        "Complaints or spam traps from your sending",
+        "Brand-new IP with no history"
+      ],
+      "fixes": [
+        "Request delisting at sender.office.com (Microsoft’s delist portal)",
+        "Join Microsoft SNDS/JMRP to monitor your IP",
+        "Ask your provider for a clean IP or use a reputable ESP"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/550-5-7-606-outlook-banned-sending-ip"
+    },
+    {
+      "slug": "550-5-7-509-outlook-dmarc-fail",
+      "code": "550",
+      "enhanced": "5.7.509",
+      "provider": "Outlook / Hotmail",
+      "type": "auth",
+      "title": "Access denied, sending domain does not pass DMARC verification",
+      "match": [
+        "5\\.7\\.509",
+        "does not pass dmarc"
+      ],
+      "meaning": "Microsoft rejected the message because it failed DMARC and the From domain publishes p=reject. Outlook.com enforces authentication for high-volume senders since 2025.",
+      "causes": [
+        "Neither SPF nor DKIM is aligned with the From domain",
+        "A third-party tool sends “as” your domain without DKIM"
+      ],
+      "fixes": [
+        "Enable DKIM signing with your own domain in every tool that sends as you",
+        "Add each sender to SPF",
+        "Use DMARC reports to find unauthenticated sources"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/550-5-7-509-outlook-dmarc-fail"
+    },
+    {
+      "slug": "550-5-7-708-outlook-traffic-not-accepted",
+      "code": "550",
+      "enhanced": "5.7.708",
+      "provider": "Outlook / Microsoft 365",
+      "type": "hard",
+      "title": "Access denied, traffic not accepted from this IP",
+      "match": [
+        "5\\.7\\.708",
+        "traffic not accepted from this ip"
+      ],
+      "meaning": "Microsoft 365 refuses mail from this IP because it has a low or no reputation — often a new tenant or a newly assigned IP that hasn’t sent enough good mail yet.",
+      "causes": [
+        "New Microsoft 365 tenant sending to many external recipients",
+        "Compromised account sent spam from the tenant"
+      ],
+      "fixes": [
+        "Contact Microsoft support to review the tenant",
+        "Secure accounts (reset passwords, enable MFA) and check for compromise",
+        "Warm up sending volume gradually"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/550-5-7-708-outlook-traffic-not-accepted"
+    },
+    {
+      "slug": "451-4-7-500-outlook-server-busy",
+      "code": "451",
+      "enhanced": "4.7.500",
+      "provider": "Outlook / Hotmail",
+      "type": "soft",
+      "title": "Server busy. Please try again later",
+      "match": [
+        "4\\.7\\.[56]\\d\\d",
+        "server busy\\. please try again later"
+      ],
+      "meaning": "Outlook.com is temporarily throttling your IP (4.7.500–4.7.699). It is a soft bounce: your server should retry.",
+      "causes": [
+        "Sudden volume increase",
+        "New IP without reputation",
+        "Recent complaints"
+      ],
+      "fixes": [
+        "Let the server retry with back-off",
+        "Reduce sending speed to Microsoft domains",
+        "Register in Microsoft SNDS and JMRP"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/451-4-7-500-outlook-server-busy"
+    },
+    {
+      "slug": "550-5-1-10-resolver-adr-recipientnotfound",
+      "code": "550",
+      "enhanced": "5.1.10",
+      "provider": "Microsoft 365",
+      "type": "hard",
+      "title": "RESOLVER.ADR.RecipientNotFound; Recipient not found by SMTP address lookup",
+      "match": [
+        "5\\.1\\.10",
+        "recipientnotfound"
+      ],
+      "meaning": "The recipient’s Microsoft 365 organisation has no mailbox with that address. It’s a hard bounce.",
+      "causes": [
+        "Typo in the address",
+        "Employee left the company and the mailbox was removed"
+      ],
+      "fixes": [
+        "Remove or correct the address",
+        "Verify the address with the person through another channel"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/550-5-1-10-resolver-adr-recipientnotfound"
+    },
+    {
+      "slug": "550-5-4-1-recipient-address-rejected-access-denied",
+      "code": "550",
+      "enhanced": "5.4.1",
+      "provider": "Microsoft 365",
+      "type": "hard",
+      "title": "Recipient address rejected: Access denied",
+      "match": [
+        "5\\.4\\.1",
+        "recipient address rejected: access denied"
+      ],
+      "meaning": "Directory-Based Edge Blocking: the receiving Microsoft 365 tenant rejected the address because it doesn’t exist in their directory (or the mailbox blocks external senders).",
+      "causes": [
+        "Address doesn’t exist in the recipient organisation",
+        "Group/mailbox restricted to internal senders"
+      ],
+      "fixes": [
+        "Check the address with the recipient",
+        "Ask their admin to allow external senders for that group"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/550-5-4-1-recipient-address-rejected-access-denied"
+    },
+    {
+      "slug": "535-5-7-139-smtp-client-authentication-disabled",
+      "code": "535",
+      "enhanced": "5.7.139",
+      "provider": "Microsoft 365",
+      "type": "auth",
+      "title": "Authentication unsuccessful, SmtpClientAuthentication is disabled for the Tenant",
+      "match": [
+        "5\\.7\\.139",
+        "smtpclientauthentication is disabled"
+      ],
+      "meaning": "Your app or SMTP client can’t log in to Microsoft 365 because SMTP AUTH (basic authentication) is turned off for the tenant or mailbox.",
+      "causes": [
+        "Security defaults disable SMTP AUTH",
+        "Mailbox-level “Authenticated SMTP” is off"
+      ],
+      "fixes": [
+        "In Microsoft 365 admin: Users → mailbox → Mail → Manage email apps → enable Authenticated SMTP",
+        "Or use OAuth / an app password if your tool supports it"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/535-5-7-139-smtp-client-authentication-disabled"
+    },
+    {
+      "slug": "554-5-2-0-outbound-spam-exception",
+      "code": "554",
+      "enhanced": "5.2.0",
+      "provider": "Outlook / Microsoft 365",
+      "type": "auth",
+      "title": "STOREDRV.Submission.Exception: OutboundSpamException",
+      "match": [
+        "outboundspamexception",
+        "storedrv\\.submission\\.exception"
+      ],
+      "meaning": "Microsoft has restricted your own account from sending because it detected outbound spam (or a compromised account).",
+      "causes": [
+        "Bulk sending from a normal mailbox",
+        "Account compromised and used for spam"
+      ],
+      "fixes": [
+        "Reset the password and enable MFA",
+        "Ask your admin to remove the restriction in the Microsoft 365 Defender portal (Restricted entities)",
+        "Use a proper bulk-sending setup"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/554-5-2-0-outbound-spam-exception"
+    },
+    {
+      "slug": "550-5-7-57-client-not-authenticated",
+      "code": "550",
+      "enhanced": "5.7.57",
+      "provider": "Microsoft 365",
+      "type": "auth",
+      "title": "Client not authenticated to send mail",
+      "match": [
+        "5\\.7\\.57",
+        "client not authenticated to send"
+      ],
+      "meaning": "Your device or app connected to Microsoft’s SMTP server without logging in (or the login failed silently), so it isn’t allowed to send.",
+      "causes": [
+        "SMTP username/password not set in the app",
+        "Wrong port — use 587 with STARTTLS"
+      ],
+      "fixes": [
+        "Enable SMTP authentication in your app with the full mailbox address and password",
+        "Use smtp.office365.com:587 with STARTTLS"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/550-5-7-57-client-not-authenticated"
+    },
+    {
+      "slug": "550-5-7-520-external-forwarding-not-allowed",
+      "code": "550",
+      "enhanced": "5.7.520",
+      "provider": "Microsoft 365",
+      "type": "hard",
+      "title": "Access denied, your organization does not allow external forwarding",
+      "match": [
+        "5\\.7\\.520",
+        "does not allow external forwarding"
+      ],
+      "meaning": "A forwarding rule tried to send mail outside the organisation, but the outbound spam policy blocks automatic external forwarding.",
+      "causes": [
+        "Mailbox rule or forwarding address set to an external domain"
+      ],
+      "fixes": [
+        "Ask the admin to allow forwarding for that mailbox in the outbound spam policy, or remove the rule"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/550-5-7-520-external-forwarding-not-allowed"
+    },
+    {
+      "slug": "421-4-7-0-yahoo-tss04-temporarily-deferred",
+      "code": "421",
+      "enhanced": "4.7.0",
+      "provider": "Yahoo / AOL",
+      "type": "soft",
+      "title": "[TSS04] Messages temporarily deferred due to unexpected volume or user complaints",
+      "match": [
+        "tss0[0-9]",
+        "temporarily deferred due to unexpected volume"
+      ],
+      "meaning": "Yahoo is slowing down your mail because of unusual volume or complaints from Yahoo users. Mail is retried but may eventually bounce.",
+      "causes": [
+        "Volume spike",
+        "Users marking your emails as spam",
+        "Sending to inactive Yahoo addresses"
+      ],
+      "fixes": [
+        "Reduce volume to Yahoo and retry slowly",
+        "Sign up for the Yahoo Complaint Feedback Loop",
+        "Remove unengaged Yahoo/AOL subscribers"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/421-4-7-0-yahoo-tss04-temporarily-deferred"
+    },
+    {
+      "slug": "553-5-7-1-yahoo-bl21-spamhaus-pbl",
+      "code": "553",
+      "enhanced": "5.7.1",
+      "provider": "Yahoo / AOL",
+      "type": "hard",
+      "title": "[BL21] Connections not accepted from IP addresses on Spamhaus PBL",
+      "match": [
+        "bl21",
+        "spamhaus pbl"
+      ],
+      "meaning": "Your mail came straight from an IP address on the Spamhaus Policy Block List — typically a home or dynamic IP that shouldn’t send mail directly.",
+      "causes": [
+        "Sending from a home connection or a VPS IP listed in PBL",
+        "Mail app not using the provider’s SMTP server"
+      ],
+      "fixes": [
+        "Send through your email provider’s authenticated SMTP server",
+        "If it’s a static server IP, request removal from PBL at spamhaus.org"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/553-5-7-1-yahoo-bl21-spamhaus-pbl"
+    },
+    {
+      "slug": "554-5-7-9-yahoo-not-accepted-policy-reasons",
+      "code": "554",
+      "enhanced": "5.7.9",
+      "provider": "Yahoo / AOL",
+      "type": "hard",
+      "title": "Message not accepted for policy reasons",
+      "match": [
+        "5\\.7\\.9",
+        "not accepted for policy reasons"
+      ],
+      "meaning": "Yahoo refused the message based on its sender policies — usually authentication, reputation or content.",
+      "causes": [
+        "Failing DMARC/SPF/DKIM",
+        "Poor sender reputation",
+        "URLs or content flagged as spam"
+      ],
+      "fixes": [
+        "Authenticate with SPF, DKIM and DMARC aligned to your From domain",
+        "Check your content and links, then test again",
+        "Follow Yahoo’s sender requirements (one-click unsubscribe, spam rate < 0.3%)"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/554-5-7-9-yahoo-not-accepted-policy-reasons"
+    },
+    {
+      "slug": "554-delivery-error-yahoo-mailbox-disabled",
+      "code": "554",
+      "enhanced": "5.1.1",
+      "provider": "Yahoo / AOL",
+      "type": "hard",
+      "title": "delivery error: dd This user doesn’t have a yahoo.com account / mailbox is disabled",
+      "match": [
+        "doesn't have a yahoo",
+        "doesn’t have a yahoo",
+        "mailbox is disabled \\(554\\.30\\)",
+        "delivery error: dd"
+      ],
+      "meaning": "The Yahoo or AOL address doesn’t exist or has been disabled for inactivity. Hard bounce.",
+      "causes": [
+        "Typo",
+        "Account closed or disabled after long inactivity"
+      ],
+      "fixes": [
+        "Remove the address from your list",
+        "Re-confirm old subscribers before mailing them again"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/554-delivery-error-yahoo-mailbox-disabled"
+    },
+    {
+      "slug": "550-5-1-1-user-unknown",
+      "code": "550",
+      "enhanced": "5.1.1",
+      "provider": "Any server",
+      "type": "hard",
+      "title": "User unknown / Mailbox not found / No such user",
+      "match": [
+        "5\\.1\\.1",
+        "user unknown",
+        "no such user",
+        "mailbox not found",
+        "unknown user",
+        "recipient not found",
+        "invalid recipient",
+        "mailbox unavailable"
+      ],
+      "meaning": "The mailbox does not exist on the recipient’s server. This is the most common hard bounce and it never fixes itself.",
+      "causes": [
+        "Typo in the local part (before @)",
+        "The person left or deleted the account",
+        "Guessed or scraped address"
+      ],
+      "fixes": [
+        "Suppress the address right away",
+        "Verify lists before sending — bounce rates above 2% hurt your reputation",
+        "Use double opt-in"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/550-5-1-1-user-unknown"
+    },
+    {
+      "slug": "550-5-1-2-host-unknown-domain-not-found",
+      "code": "550",
+      "enhanced": "5.1.2",
+      "provider": "Any server",
+      "type": "hard",
+      "title": "Host unknown / Domain not found / Bad destination system address",
+      "match": [
+        "5\\.1\\.2",
+        "host unknown",
+        "domain not found",
+        "no mx",
+        "name service error",
+        "unrouteable address",
+        "nxdomain"
+      ],
+      "meaning": "The recipient’s domain has no mail server (no MX or A record) or doesn’t exist at all.",
+      "causes": [
+        "Typo in the domain (gmial.com, outlok.com)",
+        "Expired domain",
+        "Company changed its email domain"
+      ],
+      "fixes": [
+        "Correct the domain or remove the address",
+        "Run the list through an email verifier"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/550-5-1-2-host-unknown-domain-not-found"
+    },
+    {
+      "slug": "553-5-1-3-invalid-address-syntax",
+      "code": "553",
+      "enhanced": "5.1.3",
+      "provider": "Any server",
+      "type": "hard",
+      "title": "Bad destination mailbox address syntax",
+      "match": [
+        "5\\.1\\.3",
+        "address syntax",
+        "invalid address format"
+      ],
+      "meaning": "The recipient address is not a valid email address format (spaces, missing @, illegal characters).",
+      "causes": [
+        "Copy-paste errors, trailing spaces or commas",
+        "Several addresses in one field without separators"
+      ],
+      "fixes": [
+        "Clean the address (trim spaces, one address per field)",
+        "Validate addresses at the point of entry"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/553-5-1-3-invalid-address-syntax"
+    },
+    {
+      "slug": "552-5-2-2-mailbox-full",
+      "code": "552",
+      "enhanced": "5.2.2",
+      "provider": "Any server",
+      "type": "soft",
+      "title": "Mailbox full / Quota exceeded",
+      "match": [
+        "5\\.2\\.2",
+        "mailbox full",
+        "quota exceeded",
+        "mailbox is full",
+        "insufficient storage"
+      ],
+      "meaning": "The recipient’s mailbox has no space left. Most servers treat it as temporary even with a 5xx code.",
+      "causes": [
+        "Recipient doesn’t clean their inbox",
+        "Abandoned mailbox"
+      ],
+      "fixes": [
+        "Retry later",
+        "Suppress after repeated failures over several weeks"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/552-5-2-2-mailbox-full"
+    },
+    {
+      "slug": "552-5-3-4-message-size-exceeds-limit",
+      "code": "552",
+      "enhanced": "5.3.4",
+      "provider": "Any server",
+      "type": "hard",
+      "title": "Message size exceeds fixed maximum message size",
+      "match": [
+        "5\\.3\\.4",
+        "5\\.2\\.3",
+        "message size exceeds",
+        "message too (big|large)",
+        "size limit"
+      ],
+      "meaning": "The email (attachments included) is larger than the receiving server allows — often 10–35 MB. Base64 encoding adds ~33% to attachment size.",
+      "causes": [
+        "Large attachments",
+        "Many embedded images"
+      ],
+      "fixes": [
+        "Send a download link instead of the file",
+        "Compress images and attachments"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/552-5-3-4-message-size-exceeds-limit"
+    },
+    {
+      "slug": "554-5-7-1-relay-access-denied",
+      "code": "554",
+      "enhanced": "5.7.1",
+      "provider": "Any server",
+      "type": "auth",
+      "title": "Relay access denied / Relaying denied",
+      "match": [
+        "relay access denied",
+        "relaying denied",
+        "relay not permitted",
+        "unable to relay",
+        "not permitted to relay"
+      ],
+      "meaning": "The server you’re sending through refuses to pass your email on, because you’re not authenticated or not allowed to relay for that domain.",
+      "causes": [
+        "SMTP authentication not enabled in the app",
+        "Using port 25 to a server that requires 587 + login",
+        "Sending “from” a domain the server doesn’t host"
+      ],
+      "fixes": [
+        "Turn on SMTP authentication with your mailbox username and password",
+        "Use port 587 (STARTTLS) or 465 (SSL)",
+        "Send from an address your provider allows"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/554-5-7-1-relay-access-denied"
+    },
+    {
+      "slug": "535-5-7-8-authentication-credentials-invalid",
+      "code": "535",
+      "enhanced": "5.7.8",
+      "provider": "Any server",
+      "type": "auth",
+      "title": "Authentication credentials invalid / Username and Password not accepted",
+      "match": [
+        "5\\.7\\.8",
+        "535",
+        "authentication failed",
+        "username and password not accepted",
+        "invalid credentials",
+        "authentication credentials invalid"
+      ],
+      "meaning": "The SMTP server rejected your login. Nothing was sent.",
+      "causes": [
+        "Wrong password or username (use the full email address)",
+        "Gmail/Outlook require an app password when 2-step verification is on",
+        "Account locked or SMTP disabled"
+      ],
+      "fixes": [
+        "Re-enter the full email and password",
+        "Create an app password (Google / Microsoft) for SMTP",
+        "Check the provider’s SMTP settings (host, port, SSL/TLS)"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/535-5-7-8-authentication-credentials-invalid"
+    },
+    {
+      "slug": "530-5-7-0-must-issue-starttls-first",
+      "code": "530",
+      "enhanced": "5.7.0",
+      "provider": "Any server",
+      "type": "auth",
+      "title": "Must issue a STARTTLS command first",
+      "match": [
+        "must issue a starttls",
+        "starttls command first",
+        "encryption required"
+      ],
+      "meaning": "The server only accepts encrypted connections and your client tried to send in plain text.",
+      "causes": [
+        "TLS/SSL disabled in your app",
+        "Wrong port/security combination"
+      ],
+      "fixes": [
+        "Use port 587 with STARTTLS or port 465 with SSL/TLS",
+        "Enable “Use secure connection” in your mail app"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/530-5-7-0-must-issue-starttls-first"
+    },
+    {
+      "slug": "451-4-7-1-greylisted-try-again-later",
+      "code": "451",
+      "enhanced": "4.7.1",
+      "provider": "Any server",
+      "type": "soft",
+      "title": "Greylisted, please try again later",
+      "match": [
+        "greylist",
+        "graylist",
+        "try again later",
+        "4\\.7\\.1"
+      ],
+      "meaning": "Greylisting: the receiving server temporarily refuses mail from senders it hasn’t seen before. A real mail server retries after a few minutes and the mail is accepted.",
+      "causes": [
+        "First email from your server to that domain",
+        "Your server doesn’t retry (some scripts and APIs)"
+      ],
+      "fixes": [
+        "Nothing to do if your server retries — delivery is just delayed",
+        "If you send from a script, use a real SMTP provider that queues and retries"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/451-4-7-1-greylisted-try-again-later"
+    },
+    {
+      "slug": "421-4-4-2-connection-dropped-timeout",
+      "code": "421",
+      "enhanced": "4.4.2",
+      "provider": "Any server",
+      "type": "soft",
+      "title": "Connection dropped / Timeout / Too many connections",
+      "match": [
+        "4\\.4\\.2",
+        "connection dropped",
+        "timed out",
+        "too many connections",
+        "lost connection"
+      ],
+      "meaning": "The SMTP connection was interrupted or the receiving server is limiting concurrent connections. Temporary.",
+      "causes": [
+        "Network issues",
+        "Sending too many parallel connections",
+        "Receiving server overloaded"
+      ],
+      "fixes": [
+        "Retry later",
+        "Reduce parallel connections and sending speed"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/421-4-4-2-connection-dropped-timeout"
+    },
+    {
+      "slug": "452-4-5-3-too-many-recipients",
+      "code": "452",
+      "enhanced": "4.5.3",
+      "provider": "Any server",
+      "type": "soft",
+      "title": "Too many recipients",
+      "match": [
+        "4\\.5\\.3",
+        "too many recipients"
+      ],
+      "meaning": "The message has more recipients than the server accepts in one transaction.",
+      "causes": [
+        "Large To/CC/BCC lists in one email"
+      ],
+      "fixes": [
+        "Send one email per recipient (better for deliverability anyway)",
+        "Split recipients into smaller batches"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/452-4-5-3-too-many-recipients"
+    },
+    {
+      "slug": "550-5-7-1-blocked-spamhaus",
+      "code": "550",
+      "enhanced": "5.7.1",
+      "provider": "Any server",
+      "type": "hard",
+      "title": "Service unavailable; Client host blocked using Spamhaus / zen.spamhaus.org",
+      "match": [
+        "spamhaus",
+        "zen\\.spamhaus",
+        "blocked using",
+        "listed at",
+        "rbl",
+        "dnsbl"
+      ],
+      "meaning": "The receiving server checked a DNS blocklist (here Spamhaus or similar) and your sending IP or domain was listed.",
+      "causes": [
+        "Your IP or domain sent spam or hit spam traps",
+        "Shared IP listed because of another sender",
+        "Compromised account or website"
+      ],
+      "fixes": [
+        "Check your IP and domain with a blacklist checker",
+        "Fix the cause, then request removal on the list’s website",
+        "Ask your provider for a clean IP"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/550-5-7-1-blocked-spamhaus"
+    },
+    {
+      "slug": "554-5-7-0-barracuda-blocked",
+      "code": "554",
+      "enhanced": "5.7.0",
+      "provider": "Barracuda",
+      "type": "hard",
+      "title": "Blocked - see barracudacentral.org",
+      "match": [
+        "barracuda"
+      ],
+      "meaning": "The recipient uses a Barracuda spam firewall and your sending IP is on the Barracuda Reputation Block List.",
+      "causes": [
+        "Spam complaints or traps",
+        "Shared/new IP with bad reputation"
+      ],
+      "fixes": [
+        "Request removal at barracudacentral.org/rbl/removal-request",
+        "Fix the source of spam before requesting"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/554-5-7-0-barracuda-blocked"
+    },
+    {
+      "slug": "550-5-7-23-spf-validation-failed",
+      "code": "550",
+      "enhanced": "5.7.23",
+      "provider": "Any server",
+      "type": "auth",
+      "title": "SPF validation failed / The message was rejected because of Sender Policy Framework violation",
+      "match": [
+        "5\\.7\\.23",
+        "spf (check|validation)? ?fail",
+        "sender policy framework",
+        "spf.*-all"
+      ],
+      "meaning": "The receiving server checked your SPF record and the sending server isn’t authorised (hard fail), so it rejected the message.",
+      "causes": [
+        "Sending service missing from SPF",
+        "SPF ends with -all and a new tool sends as you",
+        "Forwarded email (SPF breaks on forwarding)"
+      ],
+      "fixes": [
+        "Add the sending service to SPF with include:",
+        "Make sure DKIM passes so DMARC can still pass when forwarded"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/550-5-7-23-spf-validation-failed"
+    },
+    {
+      "slug": "550-5-7-20-no-passing-dkim-signature",
+      "code": "550",
+      "enhanced": "5.7.20",
+      "provider": "Any server",
+      "type": "auth",
+      "title": "No passing DKIM signature found",
+      "match": [
+        "5\\.7\\.2[012]",
+        "dkim.*(fail|invalid|no valid)",
+        "no passing dkim"
+      ],
+      "meaning": "The receiver requires a valid DKIM signature (5.7.20 none passing, 5.7.21 none acceptable, 5.7.22 none matching the author domain).",
+      "causes": [
+        "DKIM not enabled",
+        "Message modified after signing (footers, link rewriting)",
+        "DKIM key missing or wrong in DNS"
+      ],
+      "fixes": [
+        "Enable DKIM with your own domain and publish the key",
+        "Avoid gateways that modify signed messages",
+        "Check the selector record with a DKIM checker"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/550-5-7-20-no-passing-dkim-signature"
+    },
+    {
+      "slug": "554-5-7-1-message-rejected-spam-content",
+      "code": "554",
+      "enhanced": "5.7.1",
+      "provider": "Any server",
+      "type": "hard",
+      "title": "Message rejected as spam / Message content rejected",
+      "match": [
+        "rejected as spam",
+        "spam detected",
+        "content rejected",
+        "message rejected due to",
+        "considered spam",
+        "looks like spam"
+      ],
+      "meaning": "The receiver’s content filter scored your message as spam and refused it.",
+      "causes": [
+        "Spam-trigger wording, ALL CAPS, many links or link shorteners",
+        "Image-only email",
+        "Links to blacklisted domains"
+      ],
+      "fixes": [
+        "Rewrite the content in a plain, human style with 1–3 links",
+        "Run a spam-word check and an inbox test",
+        "Check that linked domains aren’t blacklisted"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/554-5-7-1-message-rejected-spam-content"
+    },
+    {
+      "slug": "554-5-4-14-hop-count-exceeded-mail-loop",
+      "code": "554",
+      "enhanced": "5.4.14",
+      "provider": "Any server",
+      "type": "hard",
+      "title": "Hop count exceeded - possible mail loop",
+      "match": [
+        "5\\.4\\.14",
+        "5\\.4\\.6",
+        "hop count exceeded",
+        "mail loop",
+        "routing loop"
+      ],
+      "meaning": "The email bounced between servers too many times, usually because of forwarding rules or MX records that point at each other.",
+      "causes": [
+        "Two mailboxes forwarding to each other",
+        "Misconfigured MX or connector"
+      ],
+      "fixes": [
+        "Remove circular forwarding rules",
+        "Check MX records and mail connectors"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/554-5-4-14-hop-count-exceeded-mail-loop"
+    },
+    {
+      "slug": "550-5-7-1-recipient-rejected-policy",
+      "code": "550",
+      "enhanced": "5.7.1",
+      "provider": "Any server",
+      "type": "hard",
+      "title": "Message rejected by recipient policy / Sender address rejected",
+      "match": [
+        "sender address rejected",
+        "rejected by (the )?recipient",
+        "blocked by (the )?recipient",
+        "not authorized to send",
+        "access denied"
+      ],
+      "meaning": "The recipient’s server or the recipient themselves block your address or domain (block list, allowed-senders only, or a security policy).",
+      "causes": [
+        "You were blocked by the recipient",
+        "Group accepts mail only from approved senders",
+        "Your domain is on their deny list"
+      ],
+      "fixes": [
+        "Contact the recipient through another channel",
+        "Stop mailing addresses that block you"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/550-5-7-1-recipient-rejected-policy"
+    },
+    {
+      "slug": "450-4-2-1-mailbox-temporarily-unavailable",
+      "code": "450",
+      "enhanced": "4.2.1",
+      "provider": "Any server",
+      "type": "soft",
+      "title": "Mailbox temporarily unavailable / Requested action not taken",
+      "match": [
+        "^450",
+        " 450 ",
+        "4\\.2\\.1",
+        "temporarily unavailable",
+        "temporarily rejected"
+      ],
+      "meaning": "The receiving server can’t accept mail for this mailbox right now (busy, locked, or rate-limited). Temporary.",
+      "causes": [
+        "Receiving server maintenance",
+        "Too many messages to that mailbox in a short time"
+      ],
+      "fixes": [
+        "Retry later — usually resolves by itself",
+        "Slow down sending to that domain"
+      ],
+      "url": "https://trackify.email/tools/smtp-error-codes/450-4-2-1-mailbox-temporarily-unavailable"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "source": "https://trackify.email/tools/spam-word-checker",
+  "license": "MIT",
+  "note": "Phrases that spam filters and readers associate with spam. One phrase alone rarely sends an email to spam; many of them together, plus other signals, do.",
+  "categories": {
+    "urgency": ["act now", "urgent", "limited time", "expires today", "last chance", "don’t miss", "don't miss", "hurry", "immediately", "only today", "apply now", "call now", "order now", "buy now", "click here", "click below"],
+    "money": ["free", "100% free", "cash", "earn money", "make money", "extra income", "double your", "$$$", "best price", "lowest price", "cheap", "discount", "save big", "no cost", "credit card", "loan", "investment", "profit", "million dollars", "winner", "prize", "bonus"],
+    "hype": ["guarantee", "guaranteed", "risk-free", "risk free", "miracle", "amazing", "incredible", "unbelievable", "once in a lifetime", "no obligation", "congratulations", "you have been selected", "special promotion", "exclusive deal", "instant"],
+    "shady": ["viagra", "casino", "lottery", "crypto giveaway", "weight loss", "no prescription", "dear friend", "this is not spam", "remove me", "unsubscribe here"]
+  },
+  "link_shorteners": ["bit.ly", "tinyurl.com", "goo.gl", "t.co", "ow.ly", "is.gd", "buff.ly", "cutt.ly", "rebrand.ly"]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "trackify-check",
+  "version": "1.0.0",
+  "description": "Email deliverability checks from your terminal: SPF, DKIM, DMARC, MX and blocklists with a score, an SMTP bounce decoder and a spam-word checker. Zero dependencies.",
+  "type": "module",
+  "bin": { "trackify-check": "bin/trackify-check.js" },
+  "exports": {
+    ".": "./src/index.js",
+    "./data/smtp-errors.json": "./data/smtp-errors.json",
+    "./data/spam-words.json": "./data/spam-words.json"
+  },
+  "files": ["bin", "src", "data", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node test/run.js" },
+  "keywords": ["email", "deliverability", "spf", "dkim", "dmarc", "dns", "blacklist", "dnsbl", "smtp", "bounce", "spam", "cli", "github-action", "email-authentication"],
+  "homepage": "https://trackify.email/tools",
+  "repository": { "type": "git", "url": "git+https://github.com/trackify-email/trackify-check.git" },
+  "bugs": { "url": "https://github.com/trackify-email/trackify-check/issues" },
+  "author": "Trackify Email LTD (https://trackify.email)",
+  "license": "MIT"
+}
