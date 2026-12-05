@@ -23,6 +23,51 @@ No install, no API key, no account. Node 18+.
 
 ---
 
+## How to run it
+
+You need [Node.js](https://nodejs.org) 18 or newer (the free LTS installer). It comes with `npx`. The first run asks `Ok to proceed? (y)`: type `y`.
+
+<details open>
+<summary><b>🍎 Mac</b></summary>
+
+1. Install Node.js: download the macOS installer from [nodejs.org](https://nodejs.org), or run `brew install node` if you use Homebrew.
+2. Open **Terminal**: press `⌘ Space`, type `Terminal`, press Enter.
+3. Run:
+
+```bash
+npx trackify-check yourcompany.com
+```
+
+</details>
+
+<details open>
+<summary><b>🪟 Windows</b></summary>
+
+1. Install Node.js: download the Windows installer from [nodejs.org](https://nodejs.org).
+2. Open **PowerShell** or **Command Prompt** from the Start menu.
+3. Run:
+
+```powershell
+npx.cmd trackify-check yourcompany.com
+```
+
+In PowerShell, plain `npx` may fail with *"running scripts is disabled on this system"*. That is a Windows script policy, not an error in trackify-check. Use `npx.cmd` as above, use Command Prompt, or allow scripts for your user once with `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+
+</details>
+
+<details open>
+<summary><b>🐧 Linux</b></summary>
+
+Install Node.js from your package manager or [nodejs.org](https://nodejs.org), then run `npx trackify-check yourcompany.com` in any terminal.
+
+</details>
+
+**Latest version straight from GitHub:** `npx github:trackify-email/trackify-check yourcompany.com` (on Windows: `npx.cmd github:trackify-email/trackify-check yourcompany.com`).
+
+No terminal? Use the [GitHub Action](#-github-action) below, or the [web version](https://trackify.email/tools/spf-dkim-dmarc-checker).
+
+---
+
 ## Why
 
 Since 2024, Gmail, Yahoo and Outlook **reject** email from domains without proper SPF, DKIM and DMARC. Most "why are my emails going to spam?" problems come down to one of these:
